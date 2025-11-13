@@ -46,8 +46,8 @@ function metNewton (f, linf, lsup, xinit, tole, uifig, uiax)
 
   tab = uitable("parent", uifig, "backgroundcolor", [0.5 0.5 0.5; 0.8 0.8 0.8],...
     "units", "normalized", "position", [0.4 0 0.6 0.4], "columnname",...
-    {"Numero de iteracion"; "Valor del punto (x, f(x))"; "Error actual"}, "columnwidth", {220, 225, 225},...
-    "columnformat", {"numeric", "char", "char"},...
+    {"Numero de iteracion"; "xr"; "Valor del punto (xr, f(xr))"; "Error actual"}, "columnwidth", {140, 180, 180, 170},...
+    "columnformat", {"numeric", "char", "char", "char"},...
     "rowname", {});
 
   i = 1;
@@ -82,11 +82,12 @@ function metNewton (f, linf, lsup, xinit, tole, uifig, uiax)
       valid1 = abs(double(xk) - double(xi));
       valid2 = abs(double(fn(xk)));
 
-      d2 = vpa(xi,9);
+      d2 = vpa(xk,9);
       d3 = vpa(valid2,11);
+      d4 = vpa(fn(xk),9)
 
       datosAnt = get(tab, "data");
-      datosNue = {i, char(d2), char(d3)};
+      datosNue = {i, char(d2), char(d4), char(d3)};
 
       if rows(datosAnt) > 0
         datos = {};

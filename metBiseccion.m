@@ -22,7 +22,7 @@ function metBiseccion(f, linf, lsup, tole, uifig, uiax)
 
       tab = uitable("parent", uifig, "backgroundcolor", [0.5 0.5 0.5; 0.8 0.8 0.8],...
          "units", "normalized", "position", [0.4 0 0.6 0.4], "columnname",...
-         {"Iteracion"; "f(xr)"; "Error Relativo"}, "columnwidth", {220, 225, 225},...
+         {"Iteracion"; "xr"; "f(xr)"; "Error Relativo"}, "columnwidth", {140, 180, 180, 170},...
          "columnformat", {"numeric", "char", "char"},...
          "rowname", {});
 
@@ -52,7 +52,7 @@ function metBiseccion(f, linf, lsup, tole, uifig, uiax)
 
         datosAnt = get(tab, "data");
 
-        datosNue = {i, char(vpa(fval_xr,9)), char(vpa(error_relativo,11))};
+        datosNue = {i, char(vpa(xr,9)), char(vpa(fval_xr,9)), char(vpa(error_relativo,11))};
 
         if rows(datosAnt) > 0
           datos = {};
